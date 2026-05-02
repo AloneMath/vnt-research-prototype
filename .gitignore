@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+env/
+
+# Logs and outputs
+output/checkpoints/
+output/logs/
+output/pretrain_checkpoints/
+output/reports/
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional large local datasets
+# input.txt
+# names.txt

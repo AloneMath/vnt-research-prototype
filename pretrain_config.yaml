@@ -1,0 +1,43 @@
+﻿seed: 42
+device: auto
+save_dir: output/pretrain_checkpoints
+
+model:
+  d_model: 256
+  n_heads: 8
+  d_ff: 1024
+  n_layers: 6
+  max_len: 256
+  dropout: 0.2
+  use_rope: false
+  use_qk_norm: false
+
+train:
+  total_steps: 5000
+  batch_size: 8
+  grad_accum_steps: 4
+  seq_len: 256
+  lr: 0.0002
+  min_lr: 2.0e-5
+  warmup_steps: 300
+  weight_decay: 0.01
+  grad_clip: 1.0
+  eval_interval: 250
+  log_interval: 50
+  early_stop_patience: 6
+
+optim:
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+
+data:
+  text_file: "./input.txt"
+  lowercase: true
+  min_freq: 1
+  max_vocab: 8000
+  split_by_lines: true
+
+paths:
+  vocab_json: "output/pretrain_vocab.json"
+  train_log_jsonl: "output/pretrain_train_log.jsonl"
+

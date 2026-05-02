@@ -1,0 +1,62 @@
+﻿seed: 42
+exp_name: vnt_grid_2
+device: auto
+save_dir: output/checkpoints
+
+model:
+  d_model: 256
+  n_heads: 8
+  d_ff: 1024
+  n_layers: 4
+  vocab_size: 5000
+  max_len: 128
+  memory_slots: 48
+  micro_steps: 2
+  n_ops: 3
+  dropout: 0.1
+  stop_threshold: 0.60
+  confidence_stop_threshold: 0.72
+  gate_read_threshold: 0.50
+  gate_write_threshold: 0.50
+  gate_sharpness: 6.0
+
+train:
+  total_steps: 2000
+  batch_size: 16
+  seq_len: 128
+  lr: 0.0003
+  weight_decay: 0.01
+  grad_clip: 1.0
+  eval_interval: 200
+  log_interval: 50
+  warmup_steps: 100
+  tau_start: 1.0
+  tau_end: 0.5
+  label_smoothing: 0.0
+  budget_weight: 0.01
+  vnt_budget_weight: 0.10
+  entropy_weight: 0.01
+
+optim:
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+
+data:
+  dataset: wikitext
+  subset: wikitext-2-raw-v1
+  text_file: "./input.txt"
+  split_train: train
+  split_valid: validation
+  split_test: test
+  tokenizer: whitespace
+  lowercase: true
+  min_freq: 2
+  max_vocab: 5000
+
+logging:
+  use_tensorboard: false
+
+experiment:
+  auto_align_params: true
+  align_tolerance_ratio: 0.02
+

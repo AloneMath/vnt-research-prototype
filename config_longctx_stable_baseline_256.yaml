@@ -1,0 +1,59 @@
+﻿seed: 42
+exp_name: longctx_stable_baseline_256
+device: auto
+save_dir: output/checkpoints
+
+model:
+  d_model: 320
+  n_heads: 8
+  d_ff: 1280
+  n_layers: 4
+  vocab_size: 5000
+  max_len: 256
+  memory_slots: 64
+  micro_steps: 2
+  n_ops: 3
+  dropout: 0.1
+  stop_threshold: 0.60
+  confidence_stop_threshold: 0.72
+
+train:
+  total_steps: 4500
+  batch_size: 12
+  seq_len: 256
+  lr: 0.0002
+  weight_decay: 0.01
+  grad_clip: 1.0
+  eval_interval: 450
+  log_interval: 100
+  warmup_steps: 250
+  tau_start: 1.0
+  tau_end: 0.5
+  label_smoothing: 0.0
+  budget_weight: 0.01
+  vnt_budget_weight: 0.10
+  entropy_weight: 0.01
+
+optim:
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+
+data:
+  dataset: wikitext
+  subset: wikitext-2-raw-v1
+  text_file: "./input.txt"
+  split_train: train
+  split_valid: validation
+  split_test: test
+  tokenizer: whitespace
+  lowercase: true
+  min_freq: 2
+  max_vocab: 5000
+
+logging:
+  use_tensorboard: false
+
+experiment:
+  auto_align_params: true
+  align_tolerance_ratio: 0.02
+

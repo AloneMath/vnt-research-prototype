@@ -1,0 +1,70 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1400" viewBox="0 0 2200 1400">
+  <defs>
+    <style>
+      .title { font: 700 46px 'Segoe UI', Arial, sans-serif; fill: #111; }
+      .label { font: 500 34px 'Segoe UI', Arial, sans-serif; fill: #111; }
+      .small { font: 500 26px 'Segoe UI', Arial, sans-serif; fill: #111; }
+      .tiny { font: 500 22px 'Segoe UI', Arial, sans-serif; fill: #111; }
+      .box { stroke: #222; stroke-width: 4; rx: 20; ry: 20; }
+      .solid { stroke: #222; stroke-width: 4; fill: none; }
+      .dash { stroke: #444; stroke-width: 3; stroke-dasharray: 10 10; fill: none; }
+    </style>
+    <marker id="arrowSolid" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#222" />
+    </marker>
+    <marker id="arrowDash" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#444" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="2200" height="1400" fill="#ffffff"/>
+  <text x="60" y="80" class="title">VNT: Von-Neumann x Transformer Architecture</text>
+
+  <rect x="50" y="110" width="2100" height="1130" rx="34" ry="34" fill="#fff" stroke="#666" stroke-width="3"/>
+
+  <rect x="120" y="200" width="320" height="110" class="box" fill="#fff"/>
+  <text x="280" y="268" text-anchor="middle" class="label">Input Device</text>
+
+  <rect x="620" y="200" width="960" height="110" class="box" fill="#e5eeff"/>
+  <text x="1100" y="250" text-anchor="middle" class="small">Unified Memory (Differentiable External Memory)</text>
+
+  <rect x="1720" y="200" width="320" height="110" class="box" fill="#fff"/>
+  <text x="1880" y="268" text-anchor="middle" class="label">Output Device</text>
+
+  <rect x="570" y="390" width="980" height="520" rx="28" ry="28" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="10 10"/>
+  <text x="1215" y="875" text-anchor="middle" class="tiny" fill="#555">CPU / Control-Execution Zone</text>
+
+  <rect x="640" y="500" width="300" height="130" class="box" fill="#ffecd6"/>
+  <text x="790" y="575" text-anchor="middle" class="label">Controller</text>
+
+  <rect x="1020" y="500" width="450" height="130" class="box" fill="#dff5e2"/>
+  <text x="1245" y="555" text-anchor="middle" class="small">ALU (SelfAttn / FFN / Retrieve)</text>
+
+  <rect x="760" y="690" width="620" height="150" class="box" fill="#fff"/>
+  <text x="1070" y="748" text-anchor="middle" class="small">Transformer Backbone</text>
+  <text x="1070" y="783" text-anchor="middle" class="small">(Residual + LayerNorm)</text>
+
+  <line x1="440" y1="255" x2="620" y2="255" class="solid" marker-end="url(#arrowSolid)"/>
+  <line x1="1580" y1="255" x2="1720" y2="255" class="solid" marker-end="url(#arrowSolid)"/>
+  <line x1="1100" y1="310" x2="1100" y2="500" class="solid" marker-end="url(#arrowSolid)"/>
+  <line x1="1245" y1="630" x2="1245" y2="690" class="solid" marker-end="url(#arrowSolid)"/>
+  <line x1="1070" y1="765" x2="1100" y2="765" class="solid" marker-end="url(#arrowSolid)"/>
+  <line x1="1100" y1="840" x2="1100" y2="310" class="solid" marker-end="url(#arrowSolid)"/>
+
+  <line x1="790" y1="630" x2="790" y2="690" class="dash" marker-end="url(#arrowDash)"/>
+  <line x1="790" y1="690" x2="640" y2="565" class="dash" marker-end="url(#arrowDash)"/>
+  <line x1="940" y1="565" x2="1020" y2="565" class="dash" marker-end="url(#arrowDash)"/>
+  <line x1="1470" y1="565" x2="1720" y2="565" class="dash" marker-end="url(#arrowDash)"/>
+  <line x1="1880" y1="565" x2="1880" y2="310" class="dash" marker-end="url(#arrowDash)"/>
+
+  <line x1="380" y1="1080" x2="500" y2="1080" class="solid" marker-end="url(#arrowSolid)"/>
+  <text x="520" y="1090" class="label" fill="#de8000">Data Flow (solid)</text>
+
+  <line x1="930" y1="1080" x2="1050" y2="1080" class="solid" marker-end="url(#arrowSolid)"/>
+  <text x="1070" y="1090" class="label">Instruction Flow (solid)</text>
+
+  <line x1="1530" y1="1080" x2="1650" y2="1080" class="dash" marker-end="url(#arrowDash)"/>
+  <text x="1670" y="1090" class="label">Control Flow (dashed)</text>
+
+  <text x="240" y="1175" class="tiny">Core loop: Fetch (Controller) -&gt; Execute (ALU) -&gt; Writeback (Memory) -&gt; Dynamic Stop Gate</text>
+</svg>

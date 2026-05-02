@@ -1,0 +1,10 @@
+﻿round_id,round_name,changes,run_status,best_valid_ppl,last_valid_ppl,cumulative_flops_at_best,tokens_per_second,peak_vram_gb,wall_clock_hours,decision,notes
+0,Baseline,"No changes",pending,,,,,,,,
+1,RoPE_QKNorm,"Enable rotary embeddings + QK-Norm",pending,,,,,,,,
+2,FlashAttention,"Enable flash attention path",pending,,,,,,,,
+3,SeqBatchSchedule,"Max seq length schedule + batch size schedule",pending,,,,,,,,
+4,EoSAlignedPacking,"EoS-aligned batch starts + max document length",pending,,,,,,,,
+5,ValueEnhance,"Extra value embeddings + value gating",pending,,,,,,,,
+6,MultiTokenPrediction,"Enable MTP with small weight",pending,,,,,,,,
+7,OptimizerInnovation,"Try Muon OR NorMuon OR cautious WD schedule",pending,,,,,,,,
+8,HighRiskAblations,"One-by-one: PKO/sparse gate/late untie/paired-head/hash",pending,,,,,,,,
