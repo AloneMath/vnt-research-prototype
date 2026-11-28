@@ -93,5 +93,6 @@ CORE definition:
 ## Notes
 
 - `microgpt.py` and `v2.py` are educational scripts inspired by minimal GPT implementations.
+- Thanks, karpathy open-source https://github.com/karpathy
 - This repo is a prototype and may change rapidly.
 
